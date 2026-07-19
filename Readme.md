@@ -85,5 +85,5 @@ const FEATHER = 42;    // koninin etrafındaki yumuşak geçiş genişliği (der
 ## Bilinen sınırlamalar
 
 - **İletişim formu yalnızca arayüzseldir.** `+page.svelte` içindeki form, gönderildiğinde yerel bir "teşekkürler" durumu gösterir ama herhangi bir e-posta servisine veya API'ye bağlı değildir. Gerçek bir gönderim için bir uç nokta (ör. Resend, Formspree, kendi API rotanız) eklenmesi gerekir.
-- **Ekip ve referans içerikleri kurgusaldır**, gerçek kişi/şirketleri temsil etmez — yayınlamadan önce gerçek bilgilerle değiştirilmeli.
-- Lamba, ekranın çok kenarındaki (özellikle geniş ekranlarda nav çubuğu gibi kendi yüksekliğine yakın) hedeflere `MAX_ANGLE` sınırı yüzünden tam olarak kilitlenemeyebilir; bu, sarkan bir lambanın fiziksel olarak makul dönüş sınırını korumak için kasıtlıdır.
+- **Ekip ve referans içerikleri kurgusaldır**, gerçek kişi/şirketleri temsil etmez.
+- Lamba, ekranın çok kenarındaki hedeflere `MAX_ANGLE` sınırı yüzünden tam olarak kilitlenemeyebilir; bu, sarkan bir lambanın fiziksel olarak makul dönüş sınırını korumak için kasıtlıdır.
