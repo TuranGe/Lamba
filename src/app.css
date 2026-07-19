@@ -1,0 +1,59 @@
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+:root {
+	--bg: #0a0908;
+	--panel: #17140f;
+	--text: #f4efe4;
+	--text-dim: rgba(244, 239, 228, 0.58);
+	--text-faint: rgba(244, 239, 228, 0.36);
+	--accent-1: #ff7a45;
+	--accent-2: #ffb454;
+	--accent-3: #ff5f7e;
+	--hairline: rgba(244, 239, 228, 0.12);
+
+	--font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+	--font-body: 'Inter', system-ui, sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-body);
+	scrollbar-gutter: stable;
+}
+
+body {
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+}
+
+button {
+	font: inherit;
+}
+
+::selection {
+	background: var(--accent-1);
+	color: #140b06;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent-2);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
