@@ -1,47 +1,39 @@
-# Fener
+# Lamba
 
-An interactive landing/company site for an "adaptive workspace lighting" concept, built with SvelteKit 5 and plain JavaScript.
+A one-page site for an adaptive lighting concept. A pendant lamp hangs from the top of the page: point at something and it swings its light there, while everything outside the beam blurs.
 
-A pendant lamp hangs from the top of the page. While idle, it sways gently side to side. When the cursor (or keyboard focus) lands on a button, card, or link, the lamp locks onto that direction and turns its light there. The rest of the page — anything outside the beam — blurs, so the effect genuinely reads as "light that follows your focus."
+[How it works](https://turange.vercel.app/projects/lamba)
 
-> **Note:** the site's copy (headings, nav, testimonials, etc.) is written in Turkish. Only this README has been translated to English.
+![The lamp turned to a button](docs/button.webp)
 
-## Features
+## What it does
 
-- **Physics-driven lamp** — a small `requestAnimationFrame` simulation: a sine-wave sway while idle, and an exponential ease into a target angle once locked on.
-- **Focus-following light** — a `conic-gradient` mask is recalculated every frame from the lamp's current angle and bulb position, and applied to a `backdrop-filter: blur` layer covering the page. The angular slice the lamp is pointing at stays transparent (sharp); everything else blurs.
-- **Keyboard accessible** — the lamp responds to `focus`/`blur`, not just mouse `hover`, so keyboard users get the same behavior.
-- **Reduced-motion support** — with `prefers-reduced-motion: reduce`, the sway and easing are skipped and the lamp snaps straight to its target.
-- **A full one-page company site** — Hero, Services, Team, Testimonials, and Contact sections.
+- Sways gently while nothing happens, then locks on to the button, card or link you reach for.
+- Follows keyboard focus as well as the mouse.
+- Skips the sway for visitors who prefer reduced motion.
+- Carries a full company page: services, team, testimonials and contact. The company is called Fener, and its texts are in Turkish.
 
-## Tech stack
+![The light resting on a service card](docs/card.webp)
 
-- [SvelteKit 5](https://kit.svelte.dev/) (runes API — `$state`, `$derived`)
-- [Vite 6](https://vitejs.dev/)
-- [`@sveltejs/adapter-static`](https://kit.svelte.dev/docs/adapter-static) — static output, deployable to any static host (GitHub Pages, Netlify, Vercel, etc.)
-- Self-hosted `Bricolage Grotesque` and `Inter` fonts via [Fontsource](https://fontsource.org/)
-- Plain JavaScript — no TypeScript
-
-## Getting started
+## Run it
 
 ```bash
-git clone <this-repo>
-cd fener
+git clone https://github.com/TuranGe/Lamba.git
+cd Lamba
 npm install
 npm run dev
 ```
 
-Opens at `http://localhost:5173` by default.
+It opens at `http://localhost:5173` and needs Node.js 18 or later. `npm run build` writes static files to `build/`, which any host can serve.
 
-```bash
-npm run build    # static output to build/
-npm run preview  # preview the production build locally
-npm run check    # svelte-check for template/type issues
-```
+Made with [SvelteKit](https://svelte.dev) and Svelte 5 in plain JavaScript, [Vite](https://vitejs.dev), and the Bricolage Grotesque and Inter fonts.
 
-Requires Node.js 18 or later.
+## How it works
 
-## Project structure
+**`lamp-state.svelte.js`** exports a shared `lamp` object. Its `angle` field is updated every frame — either by a sine wave while idle, or by an exponential ease toward a target while locked on. The `bulbX` / `bulbY` getters derive the bulb's actual on-screen position from that angle.
+- **`use-lamp-target.js`** is added to any element as `use:lampTarget`. On `mouseenter`/`focus` it measures the element's center and calls `lamp.lockOnto(x, y)`; on `mouseleave`/`blur` it calls `lamp.release()`, handing control back to the idle sway.
+- **`LightVeil.svelte`** builds a `conic-gradient` mask from the lamp's current angle and bulb position, and applies it to a page-covering blur layer — the angular slice the lamp faces stays transparent, so that area alone reads sharp. It also positions a `screen`-blended warm glow at the same point.
+- **`PendantLamp.svelte`** rotates the cord, shade, and bulb together around a single `transform-origin: top center`, so it behaves like a real pendulum.
 
 ```
 src/
@@ -58,14 +50,7 @@ src/
         └── LightVeil.svelte     # the blur mask + warm glow layer
 ```
 
-## How it works
-
-- **`lamp-state.svelte.js`** exports a shared `lamp` object. Its `angle` field is updated every frame — either by a sine wave while idle, or by an exponential ease toward a target while locked on. The `bulbX` / `bulbY` getters derive the bulb's actual on-screen position from that angle.
-- **`use-lamp-target.js`** is added to any element as `use:lampTarget`. On `mouseenter`/`focus` it measures the element's center and calls `lamp.lockOnto(x, y)`; on `mouseleave`/`blur` it calls `lamp.release()`, handing control back to the idle sway.
-- **`LightVeil.svelte`** builds a `conic-gradient` mask from the lamp's current angle and bulb position, and applies it to a page-covering blur layer — the angular slice the lamp faces stays transparent, so that area alone reads sharp. It also positions a `screen`-blended warm glow at the same point.
-- **`PendantLamp.svelte`** rotates the cord, shade, and bulb together around a single `transform-origin: top center`, so it behaves like a real pendulum.
-
-## Customization
+## Make it yours
 
 Sway speed/amplitude, lock-on stiffness, and the maximum rotation angle live at the top of `lamp-state.svelte.js`:
 
